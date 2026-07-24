@@ -7,10 +7,10 @@ type OrbitProps = {
 };
 
 export default function Orbit({ radius }: OrbitProps) {
-  const points = [];
+  const points: [number, number, number][] = [];
 
-  for (let i = 0; i <= 64; i++) {
-    const angle = (i / 64) * Math.PI * 2;
+  for (let i = 0; i <= 128; i++) {
+    const angle = (i / 128) * Math.PI * 2;
 
     points.push([
       Math.cos(angle) * radius,
@@ -22,10 +22,10 @@ export default function Orbit({ radius }: OrbitProps) {
   return (
     <Line
       points={points}
-      color="white"
-      lineWidth={0.5}
+      color="#4FC3F7"
+      lineWidth={0.7}
       transparent
-      opacity={0.15}
+      opacity={0.28}
     />
   );
 }

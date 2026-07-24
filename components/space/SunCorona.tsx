@@ -1,14 +1,19 @@
 "use client";
 
+import { AdditiveBlending, BackSide } from "three";
+
 export default function SunCorona() {
   return (
     <mesh>
-      <sphereGeometry args={[3.3, 64, 64]} />
+      <sphereGeometry args={[3.4, 128, 128]} />
 
       <meshBasicMaterial
-        color="#FFCC66"
+        color="#ffb347"
         transparent
-        opacity={0.18}
+        opacity={0.08}
+        blending={AdditiveBlending}
+        side={BackSide}
+        depthWrite={false}
       />
     </mesh>
   );

@@ -6,7 +6,7 @@ import { TextureLoader, BackSide } from "three";
 export default function GalaxyBackground() {
   const texture = useLoader(
     TextureLoader,
-    "/textures/skybox/galaxy.jpg"
+    "/textures/backgrounds/galaxy.jpg"
   );
 
   return (
