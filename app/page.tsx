@@ -1,9 +1,11 @@
-import SolarSystem from "@/components/solar/SolarSystem";
+"use client";
+
+import SpaceScene from "@/components/space/SpaceScene";
 
 export default function Home() {
   return (
-    <main className="h-screen w-screen bg-black">
-      <SolarSystem />
+    <main className="w-screen h-screen bg-black">
+      <SpaceScene />
     </main>
   );
 }
