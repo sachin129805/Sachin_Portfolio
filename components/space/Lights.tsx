@@ -1,18 +1,23 @@
 export default function Lights() {
   return (
     <>
-      <ambientLight intensity={0.45} />
+      {/* Space ambient light */}
+      <ambientLight intensity={0.25} />
 
+      {/* Main sunlight */}
       <pointLight
-        position={[0,0,0]}
-        intensity={600}
-        color="#FFD56A"
+        position={[0, 0, 0]}
+        intensity={900}
+        distance={300}
+        decay={2}
+        color="#FFE8A3"
       />
 
+      {/* Soft blue fill light */}
       <pointLight
-        position={[40,30,20]}
-        intensity={8}
-        color="#88AAFF"
+        position={[80, 40, 30]}
+        intensity={20}
+        color="#6EA8FF"
       />
     </>
   );

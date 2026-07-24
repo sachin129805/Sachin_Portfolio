@@ -12,6 +12,7 @@ export default function SolarSystem() {
           <Orbit radius={planet.distance} />
 
           <Planet
+            name={planet.name}
             radius={planet.radius}
             distance={planet.distance}
             speed={planet.speed}

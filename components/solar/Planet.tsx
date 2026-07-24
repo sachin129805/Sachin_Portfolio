@@ -3,8 +3,10 @@
 import { useFrame, useLoader } from "@react-three/fiber";
 import { TextureLoader, Mesh } from "three";
 import { useRef } from "react";
+import SaturnRing from "./SaturnRing";
 
 type PlanetProps = {
+  name: string;
   radius: number;
   distance: number;
   speed: number;
@@ -12,30 +14,35 @@ type PlanetProps = {
 };
 
 export default function Planet({
+  name,
   radius,
   distance,
   speed,
   texture,
 }: PlanetProps) {
-  const mesh = useRef<Mesh>(null!);
+  const planetRef = useRef<Mesh>(null!);
 
-  const map = useLoader(TextureLoader, texture);
+  // Load texture
+  const planetTexture = useLoader(TextureLoader, texture);
 
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime() * speed;
 
-    if (!mesh.current) return;
-
-    mesh.current.position.x = Math.cos(t) * distance;
-    mesh.current.position.z = Math.sin(t) * distance;
-
-    mesh.current.rotation.y += 0.01;
+    if (planetRef.current) {
+      planetRef.current.position.x = Math.cos(t) * distance;
+      planetRef.current.position.z = Math.sin(t) * distance;
+      planetRef.current.rotation.y += 0.005;
+    }
   });
 
   return (
-    <mesh ref={mesh}>
-      <sphereGeometry args={[radius, 64, 64]} />
-      <meshStandardMaterial map={map} />
-    </mesh>
+    <group ref={planetRef}>
+      <mesh castShadow receiveShadow>
+        <sphereGeometry args={[radius, 64, 64]} />
+        <meshStandardMaterial map={planetTexture} />
+      </mesh>
+
+      {name.toLowerCase() === "saturn" && <SaturnRing />}
+    </group>
   );
 }
