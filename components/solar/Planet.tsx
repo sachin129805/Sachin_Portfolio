@@ -2,12 +2,12 @@
 
 import { useFrame, useLoader } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
-import { TextureLoader, Mesh } from "three";
+import { TextureLoader, Mesh, Vector3 } from "three";
 import { useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 
 import SaturnRing from "./SaturnRing";
 import EarthAtmosphere from "./EarthAtmosphere";
+import { useTravel, type PlanetName } from "@/components/travel/TravelContext";
 
 type PlanetProps = {
   name: string;
@@ -24,13 +24,16 @@ export default function Planet({
   speed,
   texture,
 }: PlanetProps) {
-  const router = useRouter();
+  const { travelTo, registerPlanetPosition } = useTravel();
 
   const [hovered, setHovered] = useState(false);
 
   const planetRef = useRef<Mesh>(null!);
 
   const planetTexture = useLoader(TextureLoader, texture);
+  const isPluto = name === "Pluto";
+  const visualRadius = isPluto ? radius * 1.28 : radius;
+  const hitboxRadius = visualRadius * 1.38;
 
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime() * speed;
@@ -43,85 +46,45 @@ export default function Planet({
 
       const scale = hovered ? 1.08 : 1;
       planetRef.current.scale.set(scale, scale, scale);
+
+      const worldPosition = new Vector3();
+      planetRef.current.getWorldPosition(worldPosition);
+      registerPlanetPosition(name as PlanetName, [worldPosition.x, worldPosition.y, worldPosition.z]);
     }
   });
 
-  return (
-    <group ref={planetRef}>
-      <mesh
-        castShadow
-        receiveShadow
-        onPointerOver={() => setHovered(true)}
-        onPointerOut={() => setHovered(false)}
-        onClick={() => {
-          if (name === "Earth") {
-            router.push("/boot");
-          }
-        }}
-      >
-        <sphereGeometry args={[radius, 64, 64]} />
+  function handlePlanetClick() {
+    travelTo(name as PlanetName);
+  }
 
-        {/* Planet always visible */}
+  return (
+    <group
+      ref={planetRef}
+      onPointerOver={() => setHovered(true)}
+      onPointerOut={() => setHovered(false)}
+      onClick={handlePlanetClick}
+    >
+      <mesh castShadow receiveShadow>
+        <sphereGeometry args={[visualRadius, 64, 64]} />
         <meshBasicMaterial map={planetTexture} />
       </mesh>
 
-      {/* Earth Atmosphere + Button */}
+      {isPluto && (
+        <mesh>
+          <sphereGeometry args={[hitboxRadius, 24, 24]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
+      )}
+
       {name === "Earth" && (
         <>
           <group scale={[radius, radius, radius]}>
             <EarthAtmosphere />
           </group>
 
-          <Html
-            position={[0, radius + 2.3, 0]}
-            center
-            distanceFactor={8}
-            transform
-            sprite
-          >
-            <button
-              onClick={() => router.push("/boot")}
-              style={{
-                padding: "14px 28px",
-                borderRadius: "999px",
-                border: "1px solid #38bdf8",
-                background: "rgba(8,20,40,0.6)",
-                color: "#7dd3fc",
-                fontWeight: "bold",
-                letterSpacing: "3px",
-                cursor: "pointer",
-                fontSize: "14px",
-                backdropFilter: "blur(12px)",
-                boxShadow:
-                  "0 0 25px rgba(56,189,248,.7), inset 0 0 18px rgba(56,189,248,.25)",
-                animation: "pulse 2s infinite",
-                whiteSpace: "nowrap",
-              }}
-            >
-              ✦ CLICK HERE ✦
-            </button>
-
-            <style>{`
-              @keyframes pulse {
-                0% {
-                  transform: translateY(0px) scale(1);
-                  box-shadow: 0 0 15px rgba(56,189,248,.4);
-                }
-                50% {
-                  transform: translateY(-10px) scale(1.08);
-                  box-shadow: 0 0 40px rgba(56,189,248,.9);
-                }
-                100% {
-                  transform: translateY(0px) scale(1);
-                  box-shadow: 0 0 15px rgba(56,189,248,.4);
-                }
-              }
-            `}</style>
-          </Html>
         </>
       )}
 
-      {/* Saturn Ring */}
       {name === "Saturn" && (
         <group scale={[radius, radius, radius]}>
           <SaturnRing />

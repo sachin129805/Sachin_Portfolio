@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Rocket, ShieldCheck, PenTool, ArrowRight } from "lucide-react";
+import { Rocket, ShieldCheck, PenTool, Sparkles } from "lucide-react";
 
 const projects = [
   {
@@ -40,9 +40,9 @@ const projects = [
     ],
   },
   {
-    title: "CYBERSECURITY TOOLKIT",
+    title: "CYBER DEFENSE SUITE",
     icon: ShieldCheck,
-    status: "DEPLOYED",
+    status: "COMPLETED",
     color: "text-yellow-300",
     border: "border-yellow-400/40",
     glow: "hover:shadow-[0_0_40px_rgba(250,204,21,.35)]",
@@ -52,6 +52,24 @@ const projects = [
       "Python",
       "Security",
       "Networking",
+      "Automation",
+    ],
+  },
+  {
+    title: "SCOOBA",
+    icon: Sparkles,
+    status: "IN PROGRESS",
+    color: "text-fuchsia-300",
+    border: "border-fuchsia-400/40",
+    glow: "hover:shadow-[0_0_40px_rgba(192,132,252,.35)]",
+    description:
+      "An AI-powered meeting intelligence platform that records conversations, transcribes speech, generates concise summaries, and extracts actionable tasks. Designed to improve productivity through intelligent speech processing and automation.",
+    tech: [
+      "Python",
+      "Faster-Whisper",
+      "LLMs",
+      "Speech-to-Text",
+      "NLP",
       "Automation",
     ],
   },
@@ -107,7 +125,7 @@ export default function Projects() {
                 whileHover={{
                   scale: 1.02,
                 }}
-                className={`rounded-[35px] border ${project.border} bg-cyan-500/10 backdrop-blur-xl p-10 transition-all duration-300 ${project.glow}`}
+                className={`cursor-pointer rounded-[35px] border ${project.border} bg-cyan-500/10 backdrop-blur-xl p-10 transition-all duration-300 ${project.glow}`}
               >
 
                 <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
@@ -156,20 +174,6 @@ export default function Projects() {
 
                   </div>
 
-                  <motion.button
-                    whileHover={{
-                      scale: 1.05,
-                    }}
-                    whileTap={{
-                      scale: 0.95,
-                    }}
-                    className="flex items-center gap-3 rounded-full border border-cyan-400 bg-cyan-500/10 px-8 py-4 font-semibold text-cyan-300 transition-all hover:bg-cyan-500/20"
-                  >
-                    View Mission
-
-                    <ArrowRight size={18} />
-
-                  </motion.button>
 
                 </div>
 
