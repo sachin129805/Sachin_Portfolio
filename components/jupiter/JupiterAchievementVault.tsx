@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, BadgeCheck, Brain, BriefcaseBusiness, Orbit, Sparkles, Trophy } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, BriefcaseBusiness, Orbit, Sparkles, Trophy } from "lucide-react";
 
 type AchievementCard = {
   id: string;
@@ -14,7 +14,10 @@ type AchievementCard = {
   details: string[];
   issuedBy?: string;
   date?: string;
-  credentialId?: string;
+  category?: string;
+  participant?: string;
+  recognition?: string;
+  detailsLabel?: string;
 };
 
 const professionalExperience: AchievementCard[] = [
@@ -35,7 +38,6 @@ const professionalExperience: AchievementCard[] = [
     ],
     issuedBy: "Atlys Integrated Infotech",
     date: "2025",
-    credentialId: "INT-PLY-2025",
   },
   {
     id: "ACH-002",
@@ -55,7 +57,6 @@ const professionalExperience: AchievementCard[] = [
     ],
     issuedBy: "Unlox",
     date: "2025",
-    credentialId: "INT-AI-2025",
   },
 ];
 
@@ -76,7 +77,6 @@ const certifications: AchievementCard[] = [
     ],
     issuedBy: "IBM Cognitive Class",
     date: "2025",
-    credentialId: "IBM-PE-001",
   },
   {
     id: "CERT-002",
@@ -94,7 +94,6 @@ const certifications: AchievementCard[] = [
     ],
     issuedBy: "MongoDB",
     date: "2025",
-    credentialId: "MDB-001",
   },
   {
     id: "CERT-003",
@@ -112,7 +111,6 @@ const certifications: AchievementCard[] = [
     ],
     issuedBy: "IntrnForte",
     date: "2024",
-    credentialId: "IF-PY-001",
   },
   {
     id: "CERT-004",
@@ -130,15 +128,15 @@ const certifications: AchievementCard[] = [
     ],
     issuedBy: "IntrnForte",
     date: "2024",
-    credentialId: "IF-AI-001",
   },
 ];
 
-const hackathons: AchievementCard[] = [
+const technicalEvents: AchievementCard[] = [
   {
     id: "ACH-003",
     title: "HackMITTEN 2.0",
     status: "PARTICIPANT",
+    category: "National-Level Hackathon",
     description:
       "Participated in HackMITTEN 2.0 National Level Hackathon where I collaborated with a multidisciplinary team to solve real-world engineering challenges. Improved teamwork, innovation, rapid prototyping, and software development skills.",
     details: [
@@ -154,6 +152,7 @@ const hackathons: AchievementCard[] = [
     id: "ACH-004",
     title: "MONAITHON 2025",
     status: "PARTICIPANT",
+    category: "National-Level AI & ML Hackathon",
     description:
       "Participated in MONAITHON 2025, a National Level AI & ML Hackathon focused on building innovative AI solutions. Collaborated with talented participants while exploring machine learning, teamwork, and intelligent application development.",
     details: [
@@ -169,6 +168,7 @@ const hackathons: AchievementCard[] = [
     id: "ACH-005",
     title: "TECH TRIAD 2025",
     status: "PARTICIPANT",
+    category: "International Technology Fest Hackathon",
     description:
       "Participated in TECH TRIAD 2025 International Technology Fest Hackathon, presenting a cybersecurity-focused project while collaborating with developers from diverse technical backgrounds.",
     details: [
@@ -179,6 +179,56 @@ const hackathons: AchievementCard[] = [
       "Collaboration",
     ],
     date: "2025",
+  },
+  {
+    id: "EVT-001",
+    title: "PRAVRUTTI 2.0",
+    organization: "Ramaiah University of Applied Sciences",
+    status: "PARTICIPANT",
+    category: "National-Level Technical Fest",
+    description:
+      "Participated in PRAVRUTTI 2.0, a national-level technical fest organized by Ramaiah University of Applied Sciences.",
+    details: [],
+    date: "14–16 October 2026",
+    participant: "Sachin A",
+    recognition: "Certificate of Participation",
+  },
+  {
+    id: "EVT-002",
+    title: "HACKMITTEN 3.0",
+    organization: "Maharaja Institute of Technology, Thandavapura",
+    status: "PARTICIPANT",
+    category: "National-Level 24-Hour Hackathon",
+    description:
+      "Participated in HACKMITTEN 3.0, a national-level 24-hour hackathon organized by Maharaja Institute of Technology, Thandavapura.",
+    details: [
+      "Computer Science and Engineering",
+      "Computer Science and Engineering (Artificial Intelligence & Machine Learning)",
+    ],
+    detailsLabel: "Organizing Departments",
+    date: "28–29 October 2026",
+    participant: "Sachin A",
+    recognition: "Certificate of Participation",
+  },
+  {
+    id: "EVT-003",
+    title: "CALMSTACK 24-HOUR HACKATHON",
+    organization: "Department of Computer Science and Engineering, Malnad College of Engineering",
+    status: "PARTICIPANT",
+    category: "24-Hour Hackathon",
+    description:
+      "Participated in the CALMSTACK 24-Hour Hackathon organized by the Department of Computer Science and Engineering, Malnad College of Engineering.",
+    details: [
+      "Problem-solving",
+      "Creativity",
+      "Teamwork",
+      "Innovation",
+      "Technical proficiency",
+    ],
+    detailsLabel: "Certificate Highlights",
+    date: "25–26 September 2026",
+    participant: "Sachin A",
+    recognition: "Certificate of Participation",
   },
 ];
 
@@ -227,8 +277,22 @@ function AchievementCard({ item, accent }: { item: AchievementCard; accent: stri
           <p className="text-[10px] uppercase tracking-[0.45em] text-amber-200/70">{item.id}</p>
           <h3 className="mt-2 text-lg font-semibold text-amber-50">{item.title}</h3>
           {item.organization && <p className="mt-2 text-sm text-amber-100/70">{item.organization}</p>}
+          {(item.category || item.date) && (
+            <div className="mt-3 flex flex-wrap gap-2 text-xs text-amber-100/70">
+              {item.category && (
+                <span className="rounded-full border border-orange-400/15 bg-orange-500/10 px-2.5 py-1">
+                  {item.category}
+                </span>
+              )}
+              {item.date && (
+                <span className="rounded-full border border-orange-400/15 bg-orange-500/10 px-2.5 py-1">
+                  {item.date}
+                </span>
+              )}
+            </div>
+          )}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-3">
           <span className={`rounded-full border border-orange-400/20 bg-gradient-to-r ${accent} px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-amber-50/90`}>
             {item.status}
           </span>
@@ -249,15 +313,19 @@ function AchievementCard({ item, accent }: { item: AchievementCard; accent: stri
               <p className="text-sm leading-8 text-amber-50/80">{item.description}</p>
 
               <div className="mt-5 grid gap-4 md:grid-cols-2">
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.4em] text-amber-200/70">Highlights</p>
-                  <ul className="mt-3 space-y-2 text-sm leading-7 text-amber-50/80">
-                    {item.details.map((detail) => (
-                      <li key={detail}>• {detail}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="space-y-3 rounded-[1rem] border border-orange-400/15 bg-black/20 p-4 text-sm text-amber-50/80">
+                {item.details.length > 0 && (
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.4em] text-amber-200/70">
+                      {item.detailsLabel ?? "Highlights"}
+                    </p>
+                    <ul className="mt-3 space-y-2 text-sm leading-7 text-amber-50/80">
+                      {item.details.map((detail) => (
+                        <li key={detail}>• {detail}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <div className={`space-y-3 rounded-[1rem] border border-orange-400/15 bg-black/20 p-4 text-sm text-amber-50/80 ${item.details.length === 0 ? "md:col-span-2" : ""}`}>
                   {item.issuedBy && (
                     <div>
                       <p className="text-[10px] uppercase tracking-[0.4em] text-amber-200/70">Issued By</p>
@@ -266,14 +334,20 @@ function AchievementCard({ item, accent }: { item: AchievementCard; accent: stri
                   )}
                   {item.date && (
                     <div>
-                      <p className="text-[10px] uppercase tracking-[0.4em] text-amber-200/70">Completion Date</p>
+                      <p className="text-[10px] uppercase tracking-[0.4em] text-amber-200/70">Date</p>
                       <p className="mt-1">{item.date}</p>
                     </div>
                   )}
-                  {item.credentialId && (
+                  {item.participant && (
                     <div>
-                      <p className="text-[10px] uppercase tracking-[0.4em] text-amber-200/70">Credential ID</p>
-                      <p className="mt-1">{item.credentialId}</p>
+                      <p className="text-[10px] uppercase tracking-[0.4em] text-amber-200/70">Participant</p>
+                      <p className="mt-1">{item.participant}</p>
+                    </div>
+                  )}
+                  {item.recognition && (
+                    <div>
+                      <p className="text-[10px] uppercase tracking-[0.4em] text-amber-200/70">Recognition</p>
+                      <p className="mt-1">{item.recognition}</p>
                     </div>
                   )}
                 </div>
@@ -332,9 +406,9 @@ export default function JupiterAchievementVault() {
         >
           {[
             { label: "Certifications", value: 4, icon: BadgeCheck },
-            { label: "Hackathons", value: 3, icon: Trophy },
-            { label: "Internship", value: 2, icon: BriefcaseBusiness },
-            { label: "Technical Skills", value: 12, icon: Brain },
+            { label: "Hackathons", value: 5, icon: Trophy },
+            { label: "Technical Fests", value: 1, icon: Sparkles },
+            { label: "Professional Experiences", value: 2, icon: BriefcaseBusiness },
           ].map((item, index) => {
             const Icon = item.icon;
             return (
@@ -406,10 +480,10 @@ export default function JupiterAchievementVault() {
           >
             <div className="flex items-center gap-3">
               <Trophy className="text-amber-300" size={18} />
-              <h3 className="text-lg font-semibold uppercase tracking-[0.35em] text-amber-200">Hackathon Archive</h3>
+              <h3 className="text-lg font-semibold uppercase tracking-[0.35em] text-amber-200">Technical Events Archive</h3>
             </div>
             <div className="mt-5 space-y-4">
-              {hackathons.map((item) => (
+              {technicalEvents.map((item) => (
                 <AchievementCard key={item.id} item={item} accent="from-orange-400/25 to-amber-300/12" />
               ))}
             </div>

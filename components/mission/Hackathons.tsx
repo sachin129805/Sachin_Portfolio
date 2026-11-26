@@ -7,14 +7,75 @@ import {
   Cpu,
   Calendar,
   MapPin,
+  Sparkles,
+  type LucideIcon,
 } from "lucide-react";
 
-const hackathons = [
+type TechnicalEvent = {
+  title: string;
+  icon: LucideIcon;
+  location: string;
+  date: string;
+  category: string;
+  description: string;
+  color: string;
+  recognition?: string;
+  departments?: string[];
+  certificateHighlights?: string[];
+};
+
+const technicalEvents: TechnicalEvent[] = [
+  {
+    title: "HACKMITTEN 3.0",
+    icon: Cpu,
+    location: "Maharaja Institute of Technology, Thandavapura",
+    date: "28–29 October 2026",
+    category: "National-Level 24-Hour Hackathon",
+    description:
+      "Participated in the National-Level 24-Hour Hackathon organized by Maharaja Institute of Technology, Thandavapura.",
+    color: "text-cyan-300",
+    recognition: "Certificate of Participation",
+    departments: [
+      "Computer Science and Engineering",
+      "Computer Science and Engineering (Artificial Intelligence & Machine Learning)",
+    ],
+  },
+  {
+    title: "PRAVRUTTI 2.0",
+    icon: Sparkles,
+    location: "Ramaiah University of Applied Sciences",
+    date: "14–16 October 2026",
+    category: "National-Level Technical Fest",
+    description:
+      "Participated in the National-Level Technical Fest organized by Ramaiah University of Applied Sciences.",
+    color: "text-cyan-300",
+    recognition: "Certificate of Participation",
+  },
+  {
+    title: "CALMSTACK 24-HOUR HACKATHON",
+    icon: Cpu,
+    location: "Department of Computer Science and Engineering, Malnad College of Engineering",
+    date: "25–26 September 2026",
+    category: "24-Hour Hackathon",
+    description:
+      "Participated in the 24-hour hackathon organized by the Department of Computer Science and Engineering, Malnad College of Engineering.",
+    color: "text-cyan-300",
+    recognition: "Certificate of Participation",
+    certificateHighlights: [
+      "Problem-solving",
+      "Creativity",
+      "Teamwork",
+      "Innovation",
+      "Technical proficiency",
+    ],
+  },
   {
     title: "TECH TRIAD 2025",
     icon: Trophy,
     location:
       "Dayananda Sagar Academy of Technology & Management, Bengaluru",
+    date: "2025",
+    category: "International Tech Fest Hackathon",
     description:
       "Participated in an International Tech Fest Hackathon where our team designed and developed an AI-powered solution under a competitive environment with strict timelines.",
     color: "text-cyan-300",
@@ -24,6 +85,8 @@ const hackathons = [
     icon: Cpu,
     location:
       "Maharaja Institute of Technology, Mysuru",
+    date: "2025",
+    category: "National-Level Hackathon",
     description:
       "Worked in a multidisciplinary software development team during a National-Level Hackathon, collaborating on innovative technical solutions.",
     color: "text-green-300",
@@ -33,6 +96,8 @@ const hackathons = [
     icon: Brain,
     location:
       "Jawaharlal Nehru New College of Engineering, Shivamogga",
+    date: "2025",
+    category: "National-Level AI Hackathon",
     description:
       "Developed a medical image segmentation solution using MONAI and PyTorch during a National-Level AI Hackathon, focusing on deep learning for healthcare.",
     color: "text-purple-300",
@@ -62,8 +127,8 @@ export default function Hackathons() {
           </h2>
 
           <p className="mx-auto mt-6 max-w-3xl leading-8 text-gray-300">
-            Competitive programming, innovation and teamwork
-            through national and international hackathons.
+            Technical events, innovation and teamwork across national and
+            international hackathons and festivals.
           </p>
         </motion.div>
 
@@ -73,7 +138,7 @@ export default function Hackathons() {
 
           <div className="space-y-16">
 
-            {hackathons.map((item, index) => {
+            {technicalEvents.map((item, index) => {
 
               const Icon = item.icon;
 
@@ -115,7 +180,7 @@ export default function Hackathons() {
 
                       <div className="flex items-center gap-2">
                         <Calendar size={18} />
-                        2025
+                        {item.date}
                       </div>
 
                       <div className="flex items-center gap-2">
@@ -125,9 +190,39 @@ export default function Hackathons() {
 
                     </div>
 
+                    <p className="mt-4 inline-flex rounded-full border border-cyan-400/20 bg-cyan-500/10 px-3 py-1 text-xs uppercase tracking-[0.2em] text-cyan-100">
+                      {item.category}
+                    </p>
+
                     <p className="mt-6 leading-8 text-gray-300">
                       {item.description}
                     </p>
+
+                    {item.departments && (
+                      <div className="mt-5">
+                        <p className="text-sm font-semibold text-cyan-100">Organizing departments</p>
+                        <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-gray-300">
+                          {item.departments.map((department) => (
+                            <li key={department}>{department}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {item.certificateHighlights && (
+                      <div className="mt-5">
+                        <p className="text-sm font-semibold text-cyan-100">Certificate highlights</p>
+                        <p className="mt-2 text-sm leading-7 text-gray-300">
+                          {item.certificateHighlights.join(", ")}.
+                        </p>
+                      </div>
+                    )}
+
+                    {item.recognition && (
+                      <p className="mt-5 text-sm text-cyan-100">
+                        Recognition: {item.recognition}
+                      </p>
+                    )}
 
                   </div>
 

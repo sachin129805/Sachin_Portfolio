@@ -8,7 +8,7 @@ const milestones = [
   {
     year: "2019",
     title: "SSLC (10th Grade)",
-    meta: "St. Joseph's High School • 88%",
+    meta: "SFS High School, Koppal • 85.5%",
     description:
       "Built a strong academic foundation in Mathematics, Science, and logical thinking, which sparked an interest in technology and engineering.",
     accent: "from-amber-400/40 to-yellow-300/20",
@@ -16,7 +16,7 @@ const milestones = [
   {
     year: "2021",
     title: "PUC (12th Grade)",
-    meta: "S.D.M. PU College • 90%",
+    meta: "MIPU Independent College, Hubli • 81.5%",
     description:
       "Strengthened analytical skills and developed a deeper curiosity for programming, computing, and engineering concepts.",
     accent: "from-amber-500/40 to-orange-400/20",
